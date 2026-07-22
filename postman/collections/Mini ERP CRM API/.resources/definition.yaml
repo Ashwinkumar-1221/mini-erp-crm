@@ -1,0 +1,25 @@
+$kind: collection
+name: Mini ERP CRM API
+description: Verified Postman Collection v2.1 generated from backend source code. Includes JWT auth flow, module-grouped endpoints, request samples, response examples, and validation tests.
+variables:
+  baseUrl: http://localhost:5000
+  token: ""
+  customerId: ""
+  noteId: ""
+  productId: ""
+  challanId: ""
+  userId: ""
+  adminUserId: ""
+scripts:
+  - type: http:beforeRequest
+    code: |-
+      if (pm.request.headers.has('Authorization') && !pm.environment.get('token')) {
+          console.warn('Authorization header uses {{token}} but token is not set yet. Run Auth > Login first.');
+      }
+    language: text/javascript
+auth:
+  - id: 79b8cfef-e840-4cac-8fc7-8ac7686f47fd
+    type: bearer
+    name: bearer auth
+    credentials:
+      token: "{{token}}"

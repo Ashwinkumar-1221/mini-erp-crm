@@ -1,0 +1,17 @@
+$kind: http-request
+url: "{{baseUrl}}/api/inventory/movements?page=1&limit=15&productId={{productId}}&type="
+method: GET
+queryParams:
+  page: "1"
+  limit: "15"
+  productId: "{{productId}}"
+  type: ""
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Status code is 200', function () { pm.response.to.have.status(200); });
+      const json = pm.response.json();
+      pm.test('Movements array returned', function () { pm.expect(json.movements).to.be.an('array'); });
+    language: text/javascript
+examples: ./.resources/Get Stock Movements.resources/examples
+order: 2000

@@ -1,0 +1,25 @@
+$kind: http-request
+url: "{{baseUrl}}/api/products/{{productId}}"
+method: PUT
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "name": "Servo Drive Unit Pro",
+      "description": "Updated precision servo drive",
+      "category": "Automation",
+      "unitPrice": 1099.99,
+      "minStockThreshold": 4,
+      "status": "ACTIVE"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Status code is 200', function () { pm.response.to.have.status(200); });
+      const json = pm.response.json();
+      pm.test('Product updated', function () { pm.expect(json.product).to.be.an('object'); });
+    language: text/javascript
+examples: ./.resources/Update Product.resources/examples
+order: 4000

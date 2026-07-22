@@ -1,0 +1,27 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/challans/{{challanId}}"
+  method: GET
+  headers:
+    Authorization: Bearer {{token}}
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "challan": {
+          "id": "challan-id",
+          "challanNumber": "CH-2026-0001",
+          "items": [
+            {
+              "productName": "Industrial HVAC Compressor 500HP",
+              "quantity": 3
+            }
+          ]
+        }
+      }
+order: 1000

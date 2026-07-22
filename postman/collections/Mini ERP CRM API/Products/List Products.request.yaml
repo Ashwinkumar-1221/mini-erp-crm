@@ -1,0 +1,19 @@
+$kind: http-request
+url: "{{baseUrl}}/api/products?page=1&limit=10&search=&category=&status="
+method: GET
+queryParams:
+  page: "1"
+  limit: "10"
+  search: ""
+  category: ""
+  status: ""
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Status code is 200', function () { pm.response.to.have.status(200); });
+      const json = pm.response.json();
+      pm.test('Products array returned', function () { pm.expect(json.products).to.be.an('array'); });
+      if (json.products && json.products.length) pm.collectionVariables.set('productId', json.products[0].id);
+    language: text/javascript
+examples: ./.resources/List Products.resources/examples
+order: 1000

@@ -1,0 +1,18 @@
+$kind: http-request
+description: 'Returns the authenticated user profile. Response: {user:{id,name,email,role,createdAt}}'
+url: '{{baseUrl}}/api/auth/me'
+method: GET
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Status is 200', function () { pm.response.to.have.status(200); });
+      const json = pm.response.json();
+      pm.test('User profile returned with required fields', function () {
+        pm.expect(json.user).to.be.an('object');
+        pm.expect(json.user.id).to.be.a('string').and.not.empty;
+        pm.expect(json.user.email).to.be.a('string').and.not.empty;
+        pm.expect(json.user.role).to.be.a('string').and.not.empty;
+      });
+    language: text/javascript
+examples: ./.resources/Get Me.resources/examples
+order: 2000

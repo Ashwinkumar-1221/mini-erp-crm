@@ -1,0 +1,13 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const express_1 = require("express");
+const challanController_1 = require("../controllers/challanController");
+const authMiddleware_1 = require("../middleware/authMiddleware");
+const rbacMiddleware_1 = require("../middleware/rbacMiddleware");
+const router = (0, express_1.Router)();
+router.use(authMiddleware_1.authenticateToken);
+router.get('/', (0, rbacMiddleware_1.requireRole)(['ADMIN', 'SALES', 'WAREHOUSE', 'ACCOUNTS']), challanController_1.getSalesChallans);
+router.get('/:id', (0, rbacMiddleware_1.requireRole)(['ADMIN', 'SALES', 'WAREHOUSE', 'ACCOUNTS']), challanController_1.getChallanById);
+router.post('/', (0, rbacMiddleware_1.requireRole)(['ADMIN', 'SALES']), challanController_1.createSalesChallan);
+router.patch('/:id/status', (0, rbacMiddleware_1.requireRole)(['ADMIN', 'WAREHOUSE', 'ACCOUNTS', 'SALES']), challanController_1.updateChallanStatus);
+exports.default = router;

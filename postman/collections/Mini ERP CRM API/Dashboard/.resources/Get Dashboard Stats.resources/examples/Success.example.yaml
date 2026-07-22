@@ -1,0 +1,37 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/dashboard/stats"
+  method: GET
+  headers:
+    Authorization: Bearer {{token}}
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "summary": {
+          "totalCustomers": 4,
+          "customerStatusMap": {
+            "LEAD": 1,
+            "PROSPECT": 1,
+            "CUSTOMER": 2,
+            "INACTIVE": 0
+          },
+          "totalProducts": 5,
+          "lowStockCount": 2,
+          "totalRevenue": 13500,
+          "challanStatusMap": {
+            "DRAFT": 1,
+            "CONFIRMED": 1,
+            "CANCELLED": 0
+          }
+        },
+        "chartData": [],
+        "recentMovements": [],
+        "pendingFollowUps": []
+      }
+order: 1000

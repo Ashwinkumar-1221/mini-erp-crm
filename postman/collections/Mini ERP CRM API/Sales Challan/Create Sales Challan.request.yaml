@@ -1,0 +1,29 @@
+$kind: http-request
+url: "{{baseUrl}}/api/challans"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "customerId": "{{customerId}}",
+      "status": "DRAFT",
+      "notes": "Pending internal approval",
+      "items": [
+        {
+          "productId": "{{productId}}",
+          "quantity": 2
+        }
+      ]
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Status code is 201', function () { pm.response.to.have.status(201); });
+      const json = pm.response.json();
+      pm.test('Challan created', function () { pm.expect(json.challan.challanNumber).to.exist; });
+      if (json.challan && json.challan.id) pm.collectionVariables.set('challanId', json.challan.id);
+    language: text/javascript
+examples: ./.resources/Create Sales Challan.resources/examples
+order: 3000

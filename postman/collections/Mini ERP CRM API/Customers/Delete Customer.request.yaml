@@ -1,0 +1,12 @@
+$kind: http-request
+url: "{{baseUrl}}/api/customers/{{customerId}}"
+method: DELETE
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Status code is 200', function () { pm.response.to.have.status(200); });
+      const json = pm.response.json();
+      pm.test('Delete confirmation returned', function () { pm.expect(json.message).to.include('deleted'); });
+    language: text/javascript
+examples: ./.resources/Delete Customer.resources/examples
+order: 5000

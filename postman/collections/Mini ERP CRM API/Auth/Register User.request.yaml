@@ -1,0 +1,24 @@
+$kind: http-request
+description: Protected ADMIN-only user registration endpoint
+url: "{{baseUrl}}/api/auth/register"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "name": "New Sales User",
+      "email": "new.sales@erp.com",
+      "password": "Sales@123456",
+      "role": "SALES"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Status code is 201', function () { pm.response.to.have.status(201); });
+      const json = pm.response.json();
+      pm.test('Registered user returned', function () { pm.expect(json.user.email).to.exist; });
+    language: text/javascript
+examples: ./.resources/Register User.resources/examples
+order: 3000

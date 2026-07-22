@@ -1,0 +1,38 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/customers?page=1&limit=10&search=&status="
+  method: GET
+  headers:
+    Authorization: Bearer {{token}}
+  queryParams:
+    page: "1"
+    limit: "10"
+    search: ""
+    status: ""
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "customers": [
+          {
+            "id": "customer-id",
+            "name": "Robert Vance",
+            "company": "Vance Refrigeration",
+            "email": "robert@vancerig.com",
+            "phone": "+1 (555) 234-5678",
+            "status": "CUSTOMER"
+          }
+        ],
+        "pagination": {
+          "total": 1,
+          "page": 1,
+          "limit": 10,
+          "totalPages": 1
+        }
+      }
+order: 1000

@@ -1,0 +1,24 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/customers/{{customerId}}"
+  method: GET
+  headers:
+    Authorization: Bearer {{token}}
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "customer": {
+          "id": "customer-id",
+          "name": "Robert Vance",
+          "company": "Vance Refrigeration",
+          "followUpNotes": [],
+          "salesChallans": []
+        }
+      }
+order: 1000

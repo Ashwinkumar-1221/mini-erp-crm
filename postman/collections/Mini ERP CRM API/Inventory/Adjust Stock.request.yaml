@@ -1,0 +1,24 @@
+$kind: http-request
+url: "{{baseUrl}}/api/inventory/adjust"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "productId": "{{productId}}",
+      "type": "IN",
+      "quantity": 5,
+      "reason": "Manual stock correction",
+      "referenceId": "AUDIT-2026-01"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Status code is 200', function () { pm.response.to.have.status(200); });
+      const json = pm.response.json();
+      pm.test('Movement returned', function () { pm.expect(json.movement.type).to.exist; });
+    language: text/javascript
+examples: ./.resources/Adjust Stock.resources/examples
+order: 1000

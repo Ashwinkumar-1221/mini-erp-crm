@@ -1,0 +1,19 @@
+$kind: http-request
+url: "{{baseUrl}}/api/customers?page=1&limit=10&search=&status="
+method: GET
+queryParams:
+  page: "1"
+  limit: "10"
+  search: ""
+  status: ""
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Status code is 200', function () { pm.response.to.have.status(200); });
+      const json = pm.response.json();
+      pm.test('Customers array returned', function () { pm.expect(json.customers).to.be.an('array'); });
+      pm.test('Pagination returned', function () { pm.expect(json.pagination).to.be.an('object'); });
+      if (json.customers && json.customers.length) pm.collectionVariables.set('customerId', json.customers[0].id);
+    language: text/javascript
+examples: ./.resources/List Customers.resources/examples
+order: 1000

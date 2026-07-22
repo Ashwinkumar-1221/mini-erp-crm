@@ -1,0 +1,16 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const express_1 = require("express");
+const customerController_1 = require("../controllers/customerController");
+const authMiddleware_1 = require("../middleware/authMiddleware");
+const rbacMiddleware_1 = require("../middleware/rbacMiddleware");
+const router = (0, express_1.Router)();
+router.use(authMiddleware_1.authenticateToken);
+router.get('/', (0, rbacMiddleware_1.requireRole)(['ADMIN', 'SALES', 'ACCOUNTS']), customerController_1.getCustomers);
+router.get('/:id', (0, rbacMiddleware_1.requireRole)(['ADMIN', 'SALES', 'ACCOUNTS']), customerController_1.getCustomerById);
+router.post('/', (0, rbacMiddleware_1.requireRole)(['ADMIN', 'SALES']), customerController_1.createCustomer);
+router.put('/:id', (0, rbacMiddleware_1.requireRole)(['ADMIN', 'SALES']), customerController_1.updateCustomer);
+router.delete('/:id', (0, rbacMiddleware_1.requireRole)(['ADMIN']), customerController_1.deleteCustomer);
+router.post('/:id/followups', (0, rbacMiddleware_1.requireRole)(['ADMIN', 'SALES']), customerController_1.addFollowUpNote);
+router.patch('/followups/:noteId/status', (0, rbacMiddleware_1.requireRole)(['ADMIN', 'SALES']), customerController_1.updateFollowUpStatus);
+exports.default = router;

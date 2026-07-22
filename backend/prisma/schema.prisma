@@ -1,0 +1,115 @@
+// Prisma Schema for Mini ERP + CRM Portal
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id             String          @id @default(uuid())
+  name           String
+  email          String          @unique
+  password       String
+  role           String          @default("SALES") // ADMIN, SALES, WAREHOUSE, ACCOUNTS
+  createdAt      DateTime        @default(now())
+  updatedAt      DateTime        @updatedAt
+  
+  createdCustomers  Customer[]    @relation("UserCreatedCustomers")
+  followUpNotes     FollowUpNote[] @relation("UserCreatedFollowUps")
+  stockMovements    StockMovement[] @relation("UserCreatedMovements")
+  salesChallans     SalesChallan[] @relation("UserCreatedChallans")
+}
+
+model Customer {
+  id             String          @id @default(uuid())
+  name           String
+  company        String
+  email          String
+  phone          String
+  address        String
+  status         String          @default("LEAD") // LEAD, PROSPECT, CUSTOMER, INACTIVE
+  tags           String          @default("")
+  createdById    String
+  createdBy      User            @relation("UserCreatedCustomers", fields: [createdById], references: [id])
+  createdAt      DateTime        @default(now())
+  updatedAt      DateTime        @updatedAt
+  
+  followUpNotes  FollowUpNote[]
+  salesChallans  SalesChallan[]
+}
+
+model FollowUpNote {
+  id             String          @id @default(uuid())
+  customerId     String
+  customer       Customer        @relation(fields: [customerId], references: [id], onDelete: Cascade)
+  content        String
+  followUpDate   DateTime
+  status         String          @default("PENDING") // PENDING, COMPLETED
+  createdById    String
+  createdBy      User            @relation("UserCreatedFollowUps", fields: [createdById], references: [id])
+  createdAt      DateTime        @default(now())
+  updatedAt      DateTime        @updatedAt
+}
+
+model Product {
+  id                String          @id @default(uuid())
+  sku               String          @unique
+  name              String
+  description       String
+  category          String
+  unitPrice         Float
+  stockQuantity     Int             @default(0)
+  minStockThreshold Int             @default(5)
+  status            String          @default("ACTIVE") // ACTIVE, INACTIVE
+  createdAt         DateTime        @default(now())
+  updatedAt         DateTime        @updatedAt
+
+  stockMovements    StockMovement[]
+  challanItems      ChallanItem[]
+}
+
+model StockMovement {
+  id          String   @id @default(uuid())
+  productId   String
+  product     Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+  type        String   // IN, OUT, ADJUSTMENT, CHALLAN
+  quantity    Int      // Positive for additions, negative for reductions
+  referenceId String?  // e.g. Challan Number or Purchase Order #
+  reason      String
+  createdById String
+  createdBy   User     @relation("UserCreatedMovements", fields: [createdById], references: [id])
+  createdAt   DateTime @default(now())
+}
+
+model SalesChallan {
+  id            String        @id @default(uuid())
+  challanNumber String        @unique
+  customerId    String
+  customer      Customer      @relation(fields: [customerId], references: [id])
+  status        String        @default("DRAFT") // DRAFT, CONFIRMED, CANCELLED
+  totalAmount   Float         @default(0.0)
+  notes         String?
+  createdById   String
+  createdBy     User          @relation("UserCreatedChallans", fields: [createdById], references: [id])
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+
+  items         ChallanItem[]
+}
+
+model ChallanItem {
+  id          String       @id @default(uuid())
+  challanId   String
+  challan     SalesChallan @relation(fields: [challanId], references: [id], onDelete: Cascade)
+  productId   String
+  product     Product      @relation(fields: [productId], references: [id])
+  productSku  String       // Snapshot SKU
+  productName String       // Snapshot Name
+  unitPrice   Float        // Snapshot Price
+  quantity    Int
+  subtotal    Float
+}

@@ -1,0 +1,32 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/auth/login"
+  method: POST
+  headers:
+    Content-Type: application/json
+  body:
+    type: text
+    content: |-
+      {
+        "email": "admin@erp.com",
+        "password": "Admin@123456"
+      }
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "message": "Login successful",
+        "token": "<jwt-token>",
+        "user": {
+          "id": "user-id",
+          "name": "Alexander Pierce (Admin)",
+          "email": "admin@erp.com",
+          "role": "ADMIN"
+        }
+      }
+order: 1000

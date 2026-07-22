@@ -1,0 +1,30 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/challans"
+  method: POST
+  headers:
+    Authorization: Bearer {{token}}
+    Content-Type: application/json
+response:
+  statusCode: 201
+  statusText: Created
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "message": "Sales Challan created successfully in DRAFT status",
+        "challan": {
+          "id": "new-challan-id",
+          "challanNumber": "CH-2026-0003",
+          "status": "DRAFT",
+          "items": [
+            {
+              "productId": "product-id",
+              "quantity": 2
+            }
+          ]
+        }
+      }
+order: 1000

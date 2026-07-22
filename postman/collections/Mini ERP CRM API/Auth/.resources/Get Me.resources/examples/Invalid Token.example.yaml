@@ -1,0 +1,18 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/auth/me"
+  method: GET
+  headers:
+    Authorization: Bearer invalid-token
+response:
+  statusCode: 403
+  statusText: Forbidden
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "error": "Invalid or expired token"
+      }
+order: 3000

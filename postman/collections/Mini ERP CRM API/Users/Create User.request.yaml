@@ -1,0 +1,23 @@
+$kind: http-request
+url: "{{baseUrl}}/api/users"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "name": "Warehouse User",
+      "email": "warehouse.user@erp.com",
+      "password": "Warehouse@123456",
+      "role": "WAREHOUSE"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Status code is 201', function () { pm.response.to.have.status(201); });
+      const json = pm.response.json();
+      pm.test('Created user returned', function () { pm.expect(json.user.role).to.eql('WAREHOUSE'); });
+    language: text/javascript
+examples: ./.resources/Create User.resources/examples
+order: 2000

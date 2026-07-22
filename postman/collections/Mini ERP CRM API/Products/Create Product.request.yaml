@@ -1,0 +1,27 @@
+$kind: http-request
+url: "{{baseUrl}}/api/products"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "sku": "PRD-NEW-100",
+      "name": "Servo Drive Unit",
+      "description": "High precision servo drive",
+      "category": "Automation",
+      "unitPrice": 999.99,
+      "stockQuantity": 10,
+      "minStockThreshold": 3
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Status code is 201', function () { pm.response.to.have.status(201); });
+      const json = pm.response.json();
+      pm.test('Product created', function () { pm.expect(json.product.sku).to.exist; });
+      if (json.product && json.product.id) pm.collectionVariables.set('productId', json.product.id);
+    language: text/javascript
+examples: ./.resources/Create Product.resources/examples
+order: 3000

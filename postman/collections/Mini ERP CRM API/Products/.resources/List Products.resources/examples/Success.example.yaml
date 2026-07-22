@@ -1,0 +1,34 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/products"
+  method: GET
+  headers:
+    Authorization: Bearer {{token}}
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json; charset=utf-8
+  body:
+    type: json
+    content: |-
+      {
+        "products": [
+          {
+            "id": "product-id",
+            "sku": "PRD-IND-001",
+            "name": "Industrial HVAC Compressor 500HP",
+            "category": "HVAC Equipment",
+            "unitPrice": 4500,
+            "stockQuantity": 25,
+            "status": "ACTIVE"
+          }
+        ],
+        "pagination": {
+          "total": 1,
+          "page": 1,
+          "limit": 10,
+          "totalPages": 1
+        }
+      }
+order: 1000

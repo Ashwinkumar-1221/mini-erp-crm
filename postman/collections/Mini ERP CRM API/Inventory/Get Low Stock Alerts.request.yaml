@@ -1,0 +1,13 @@
+$kind: http-request
+url: "{{baseUrl}}/api/inventory/low-stock"
+method: GET
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Status code is 200', function () { pm.response.to.have.status(200); });
+      const json = pm.response.json();
+      pm.test('Low stock array returned', function () { pm.expect(json.lowStockProducts).to.be.an('array'); });
+      pm.test('Count returned', function () { pm.expect(json.count).to.be.a('number'); });
+    language: text/javascript
+examples: ./.resources/Get Low Stock Alerts.resources/examples
+order: 3000

@@ -1,0 +1,18 @@
+$kind: http-request
+url: "{{baseUrl}}/api/challans?page=1&limit=10&search=&status="
+method: GET
+queryParams:
+  page: "1"
+  limit: "10"
+  search: ""
+  status: ""
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Status code is 200', function () { pm.response.to.have.status(200); });
+      const json = pm.response.json();
+      pm.test('Challans array returned', function () { pm.expect(json.challans).to.be.an('array'); });
+      if (json.challans && json.challans.length) pm.collectionVariables.set('challanId', json.challans[0].id);
+    language: text/javascript
+examples: ./.resources/List Sales Challans.resources/examples
+order: 1000

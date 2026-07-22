@@ -1,0 +1,13 @@
+# Use this workspace to collaborate
+workspace:
+  id: 479e1a7e-14d8-4c63-8531-c4930e082502
+
+cloudResources:
+  collections:
+    ../postman/collections/Mini ERP CRM API: d712c482-a085-4a5d-87d5-c68ac1b55d82
+
+# All resources in the `postman/` folder are automatically registered in Local View.
+# Point to additional files outside the `postman/` folder to register them individually. Example:
+#localResources:
+#  collections:
+#    - ../tests/E2E Test Collection/

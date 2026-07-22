@@ -1,0 +1,20 @@
+$kind: http-request
+url: "{{baseUrl}}/api/users/{{userId}}/role"
+method: PATCH
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "role": "SALES"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Status code is 200', function () { pm.response.to.have.status(200); });
+      const json = pm.response.json();
+      pm.test('Role updated', function () { pm.expect(json.user.role).to.exist; });
+    language: text/javascript
+examples: ./.resources/Update User Role.resources/examples
+order: 3000

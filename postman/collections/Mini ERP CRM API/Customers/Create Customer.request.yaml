@@ -1,0 +1,27 @@
+$kind: http-request
+url: "{{baseUrl}}/api/customers"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "name": "Peter Parker",
+      "company": "Daily Bugle Supplies",
+      "email": "peter@dailybugle.com",
+      "phone": "+1 (555) 111-2222",
+      "address": "20 Ingram Street, Queens",
+      "status": "LEAD",
+      "tags": "Retail, New"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Status code is 201', function () { pm.response.to.have.status(201); });
+      const json = pm.response.json();
+      pm.test('Customer created', function () { pm.expect(json.customer.name).to.eql('Peter Parker'); });
+      if (json.customer && json.customer.id) pm.collectionVariables.set('customerId', json.customer.id);
+    language: text/javascript
+examples: ./.resources/Create Customer.resources/examples
+order: 3000
